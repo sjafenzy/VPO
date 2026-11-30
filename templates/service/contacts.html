@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Контакты</h1>
+<ul>
+    {% for item in items %}
+        <li>
+            {% if item.photo_url %}
+                <img src="{{ item.photo_url }}" alt="{{ item.name }}" style="max-width:140px;"><br>
+            {% endif %}
+            <b>{{ item.name }}</b> — {{ item.role }}<br>
+            Работы: {{ item.work_description }}<br>
+            {{ item.phone }} — {{ item.email }}
+        </li>
+    {% empty %}
+        <li>Нет данных</li>
+    {% endfor %}
+</ul>
+{% endblock %}

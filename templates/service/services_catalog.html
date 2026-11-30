@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Услуги автосервиса</h1>
+
+<form method="get">
+    <label>Категория:</label>
+    <select name="category">
+        <option value="">Все</option>
+        {% for c in categories %}
+            <option value="{{ c.id }}" {% if selected_category|stringformat:"s" == c.id|stringformat:"s" %}selected{% endif %}>
+                {{ c.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label>Цена от:</label>
+    <input name="min_price" value="{{ min_price }}" placeholder="0">
+    <label>до:</label>
+    <input name="max_price" value="{{ max_price }}" placeholder="9999">
+
+    <button type="submit">Фильтр</button>
+</form>
+
+<hr>
+<h3>Фронт-поиск и сортировка</h3>
+<input id="servicesClientSearch" placeholder="Быстрый поиск по названию/описанию">
+<select id="servicesClientSort">
+    <option value="name_asc">Название (A-Z)</option>
+    <option value="name_desc">Название (Z-A)</option>
+    <option value="price_asc">Цена (возрастание)</option>
+    <option value="price_desc">Цена (убывание)</option>
+</select>
+<hr>
+
+<ul>
+    {% for s in services %}
+        <li class="service-item" data-name="{{ s.name|lower }}" data-price="{{ s.base_price }}">
+            <b>{{ s.name }}</b> — {{ s.base_price }} BYN<br>
+            Категория: {{ s.category.name }}<br>
+            {{ s.description }}
+        </li>
+    {% empty %}
+        <li>Услуги не найдены по фильтрам.</li>
+    {% endfor %}
+</ul>
+
+{% if user.is_authenticated and user.client_profile %}
+    <p><a href="{% url 'service:order_create' %}">Оформить заказ на ремонт</a></p>
+{% else %}
+    <p>Чтобы “купить услугу” (оформить заказ) — войдите или зарегистрируйтесь.</p>
+{% endif %}
+
+<script>
+(() => {
+  const searchInput = document.getElementById('servicesClientSearch');
+  const sortSelect = document.getElementById('servicesClientSort');
+  const list = document.querySelector('ul');
+  if (!searchInput || !sortSelect || !list) return;
+  const getItems = () => Array.from(list.querySelectorAll('.service-item'));
+  const apply = () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let items = getItems();
+    items.forEach((item) => {
+      item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+    items = getItems().filter((item) => item.style.display !== 'none');
+    items.sort((a, b) => {
+      const mode = sortSelect.value;
+      if (mode === 'name_asc') return a.dataset.name.localeCompare(b.dataset.name);
+      if (mode === 'name_desc') return b.dataset.name.localeCompare(a.dataset.name);
+      if (mode === 'price_asc') return Number(a.dataset.price) - Number(b.dataset.price);
+      return Number(b.dataset.price) - Number(a.dataset.price);
+    });
+    items.forEach((item) => list.appendChild(item));
+  };
+  searchInput.addEventListener('input', apply);
+  sortSelect.addEventListener('change', apply);
+})();
+</script>
+{% endblock %}

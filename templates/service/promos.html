@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Промокоды</h1>
+<h3>Активные</h3>
+<ul>{% for item in active %}<li>{{ item.code }} - {{ item.discount_percent }}%</li>{% empty %}<li>Нет активных</li>{% endfor %}</ul>
+<h3>Архив</h3>
+<ul>{% for item in archived %}<li>{{ item.code }} - {{ item.discount_percent }}%</li>{% empty %}<li>Пусто</li>{% endfor %}</ul>
+{% endblock %}

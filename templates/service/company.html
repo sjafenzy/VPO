@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>О компании</h1>
+<p>{% if info %}{{ info.text }}{% else %}Информация будет добавлена позже.{% endif %}</p>
+{% endblock %}

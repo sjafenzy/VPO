@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Вакансии</h1>
+<ul>{% for item in items %}<li><b>{{ item.title }}</b>: {{ item.description }}</li>{% empty %}<li>Нет вакансий</li>{% endfor %}</ul>
+{% endblock %}

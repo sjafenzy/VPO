@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Автосервис</h1>
+<p>Последняя опубликованная статья:</p>
+{% if latest_article %}
+    <h3>{{ latest_article.title }}</h3>
+    <p>{{ latest_article.short_text }}</p>
+    {% if latest_article.image_url %}
+        <img src="{{ latest_article.image_url }}" alt="{{ latest_article.title }}" style="max-width:260px;">
+    {% endif %}
+{% else %}
+    <p>Статьи пока не добавлены.</p>
+{% endif %}
+{% endblock %}

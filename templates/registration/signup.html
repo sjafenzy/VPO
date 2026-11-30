@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h1>Регистрация</h1>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div style="color:darkred;">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+    {% for field in form %}
+        {% if field.errors %}
+            <div style="color:darkred;">
+                <b>{{ field.label }}:</b> {{ field.errors }}
+            </div>
+        {% endif %}
+    {% endfor %}
+    {{ form.as_p }}
+    <button type="submit">Создать аккаунт</button>
+</form>
+<script src="{% static 'service/phone_mask.js' %}"></script>
+{% endblock %}

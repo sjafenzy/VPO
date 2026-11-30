@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 3e819b25-4cfe-4423-8302-6eceaf1f162e
+
+localResources:
+  collections: []
+  environments: []
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/IGI_LR5 — реальные Django-маршруты и сесс: 88cc4e22-700d-434a-b32a-dc886f6b1402

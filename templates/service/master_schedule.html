@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Расписание мастера</h1>
+<p>Мастер: {{ master.user.get_full_name|default:master.user.username }}</p>
+
+{% for day, orders in schedule.items %}
+    <h3>{{ day }}</h3>
+    <ul>
+        {% for o in orders %}
+            <li>
+                Клиент: {{ o.client.user.get_full_name|default:o.client.user.username }}<br>
+                Авто: {{ o.car }}<br>
+                Услуги:
+                <ul>
+                    {% for s in o.services.all %}
+                        <li>{{ s.name }} — {{ s.base_price }} BYN</li>
+                    {% endfor %}
+                </ul>
+                Итог: {{ o.total_price }} BYN
+            </li>
+        {% endfor %}
+    </ul>
+{% empty %}
+    <p>Пока нет записей.</p>
+{% endfor %}
+{% endblock %}

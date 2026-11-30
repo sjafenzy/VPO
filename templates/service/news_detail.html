@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<article>
+    <h1>{{ item.title }}</h1>
+
+    <p>
+        Дата публикации:
+        {{ item.created_at|date:"d.m.Y" }}
+    </p>
+
+    {% if item.image_url %}
+        <img
+            src="{{ item.image_url }}"
+            alt="{{ item.title }}"
+            style="max-width: 500px;"
+        >
+    {% endif %}
+
+    <div>
+        {{ item.body|linebreaks }}
+    </div>
+
+    <p>
+        <a href="{% url 'service:news' %}">
+            Вернуться ко всем новостям
+        </a>
+    </p>
+</article>
+{% endblock %}

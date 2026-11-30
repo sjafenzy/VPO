@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Новости</h1>
+<ul>
+{% for item in items %}
+    <li>
+        <a href="{% url 'service:news_by_id' pk=item.pk %}">
+    <b>{{ item.title }}</b>
+</a> ({{ item.created_at|date:"d/m/Y" }})<br>
+        {{ item.short_text }}<br>
+        {% if item.image_url %}
+            <img src="{{ item.image_url }}" alt="{{ item.title }}" style="max-width:220px;">
+        {% endif %}
+    </li>
+{% empty %}
+    <li>Нет новостей</li>
+{% endfor %}
+</ul>
+{% endblock %}

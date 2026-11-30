@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="{% static 'service/favicon.svg' %}">
+    <title>Автосервис</title>
+</head>
+<body>
+<nav>
+    <a class="logo" href="{% url 'service:home' %}" aria-label="Автосервис — на главную">Автосервис</a> |
+    <a href="{% url 'service:home' %}">Главная</a> |
+    <a href="{% url 'service:company' %}">О компании</a> |
+    <a href="{% url 'service:services_catalog' %}">Услуги</a> |
+    <a href="{% url 'service:news' %}">Новости</a> |
+    <a href="{% url 'service:faq' %}">FAQ</a> |
+    <a href="{% url 'service:contacts' %}">Контакты</a> |
+    <a href="{% url 'service:vacancies' %}">Вакансии</a> |
+    <a href="{% url 'service:privacy' %}">Политика конфиденциальности</a> |
+    <a href="{% url 'service:promocodes' %}">Промокоды</a> |
+    <a href="{% url 'service:reviews' %}">Отзывы</a> |
+    <a href="{% url 'service:external_api' %}">API</a>
+    {% if user.is_authenticated %}
+        | <a href="{% url 'service:dashboard' %}">Кабинет</a>
+        | <a href="{% url 'service:orders' %}">Мои заказы</a>
+        {% if user.is_superuser %}
+            | <a href="/admin/">Админ</a>
+        {% endif %}
+        | <form style="display:inline;" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Выйти</button></form>
+    {% else %}
+        | <a href="{% url 'login' %}">Войти</a>
+        | <a href="{% url 'service:signup' %}">Регистрация</a>
+    {% endif %}
+</nav>
+<hr>
+{% block content %}{% endblock %}
+<script>
+(() => {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!tz) return;
+    fetch("{% url 'service:set_timezone' %}?tz=" + encodeURIComponent(tz), { credentials: "same-origin" });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

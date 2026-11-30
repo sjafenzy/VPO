@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Отзывы</h1>
+{% if messages %}
+    <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% if can_post_review %}
+    <a href="{% url 'service:review_create' %}">Добавить отзыв</a>
+{% elif not user.is_authenticated %}
+    <a href="{% url 'login' %}">Добавить отзыв</a>
+{% endif %}
+<ul>
+{% for item in reviews %}
+    <li>
+        {{ item.author.username }}: {{ item.rating }}/5 — {{ item.text }} ({{ item.created_at|date:"d/m/Y" }})
+        {% if user.is_authenticated %}
+            {% if user.is_superuser or user.id == item.author_id %}
+                <a href="{% url 'service:review_update' item.id %}">Редактировать</a>
+                <a href="{% url 'service:review_delete' item.id %}">Удалить</a>
+            {% endif %}
+        {% endif %}
+    </li>
+{% empty %}
+    <li>Нет отзывов</li>
+{% endfor %}
+</ul>
+{% endblock %}

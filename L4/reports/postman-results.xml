@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="IGI_LR5 — реальные Django-маршруты и сессия" tests="43" time="4.382">
+  <testsuite name="01 — Negative security checks (run before login) / Unknown route returns 404" id="a88be1f1-f774-408d-a18e-68a842f3a268" timestamp="2026-11-30T14:19:36.081Z" tests="1" failures="0" errors="0" time="0.057">
+    <testcase name="Unknown endpoint returns 404" time="0.057" classname="01NegativeSecurityChecksRunBeforeLoginUnknownRouteReturns404"/>
+  </testsuite>
+  <testsuite name="01 — Negative security checks (run before login) / Dashboard without session" id="19c1d3f7-fecc-4eac-b0a6-3faa50aedaee" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Anonymous request redirects to Django login" time="0.006" classname="01NegativeSecurityChecksRunBeforeLoginDashboardWithoutSession"/>
+    <testcase name="Redirect target is login page" time="0.006" classname="01NegativeSecurityChecksRunBeforeLoginDashboardWithoutSession"/>
+  </testsuite>
+  <testsuite name="01 — Negative security checks (run before login) / Orders list without session" id="e2538600-ec2c-4077-90b0-5c4b43b20b8f" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Anonymous request redirects to Django login" time="0.006" classname="01NegativeSecurityChecksRunBeforeLoginOrdersListWithoutSession"/>
+    <testcase name="Redirect target is login page" time="0.006" classname="01NegativeSecurityChecksRunBeforeLoginOrdersListWithoutSession"/>
+  </testsuite>
+  <testsuite name="01 — Negative security checks (run before login) / Order creation form without session" id="0943c9eb-c2dd-4322-b7d4-ad5dda654315" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Anonymous request redirects to Django login" time="0.005" classname="01NegativeSecurityChecksRunBeforeLoginOrderCreationFormWithoutSession"/>
+    <testcase name="Redirect target is login page" time="0.005" classname="01NegativeSecurityChecksRunBeforeLoginOrderCreationFormWithoutSession"/>
+  </testsuite>
+  <testsuite name="01 — Negative security checks (run before login) / Review creation form without session" id="bbaebfc0-1e58-448e-ae67-41709b5c25f7" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Anonymous request redirects to Django login" time="0.005" classname="01NegativeSecurityChecksRunBeforeLoginReviewCreationFormWithoutSession"/>
+    <testcase name="Redirect target is login page" time="0.005" classname="01NegativeSecurityChecksRunBeforeLoginReviewCreationFormWithoutSession"/>
+  </testsuite>
+  <testsuite name="01 — Negative security checks (run before login) / Private JSON without session" id="b0168eba-3693-4d01-b5d8-02c73a7fb2f1" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Anonymous request redirects to Django login" time="0.007" classname="01NegativeSecurityChecksRunBeforeLoginPrivateJsonWithoutSession"/>
+    <testcase name="Redirect target is login page" time="0.007" classname="01NegativeSecurityChecksRunBeforeLoginPrivateJsonWithoutSession"/>
+  </testsuite>
+  <testsuite name="01 — Negative security checks (run before login) / Master schedule without session" id="b7255c55-dcc9-4cc6-96f0-f33253da7fd8" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Anonymous request redirects to Django login" time="0.007" classname="01NegativeSecurityChecksRunBeforeLoginMasterScheduleWithoutSession"/>
+    <testcase name="Redirect target is login page" time="0.007" classname="01NegativeSecurityChecksRunBeforeLoginMasterScheduleWithoutSession"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Home" id="bae50d79-33c8-4884-9a93-84134397c629" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Home: HTTP 200" time="0.010" classname="02PublicPagesAndPublicJsonHome"/>
+    <testcase name="Content-Type is HTML" time="0.010" classname="02PublicPagesAndPublicJsonHome"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Services catalog" id="73d2e1b4-b2d9-479e-81a0-020e36f936e1" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="Services catalog: HTTP 200" time="0.015" classname="02PublicPagesAndPublicJsonServicesCatalog"/>
+    <testcase name="Content-Type is HTML" time="0.015" classname="02PublicPagesAndPublicJsonServicesCatalog"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Reviews" id="63e6f3fa-728c-477d-b116-2ca8cc8e34a4" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Reviews: HTTP 200" time="0.010" classname="02PublicPagesAndPublicJsonReviews"/>
+    <testcase name="Content-Type is HTML" time="0.010" classname="02PublicPagesAndPublicJsonReviews"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Company" id="0404935f-f99f-437c-93f0-1c5cd313c78e" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Company: HTTP 200" time="0.008" classname="02PublicPagesAndPublicJsonCompany"/>
+    <testcase name="Content-Type is HTML" time="0.008" classname="02PublicPagesAndPublicJsonCompany"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / News" id="b1d8ef0f-8235-49fe-843d-aa20b625c819" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="News: HTTP 200" time="0.010" classname="02PublicPagesAndPublicJsonNews"/>
+    <testcase name="Content-Type is HTML" time="0.010" classname="02PublicPagesAndPublicJsonNews"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / News item route" id="cb3adfcc-ee42-4e4a-9c60-354a16eb0c56" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="News item route: HTTP 200" time="0.008" classname="02PublicPagesAndPublicJsonNewsItemRoute"/>
+    <testcase name="Content-Type is HTML" time="0.008" classname="02PublicPagesAndPublicJsonNewsItemRoute"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / FAQ" id="3b615b2a-97be-4cc1-b909-ce2d4802d48b" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="FAQ: HTTP 200" time="0.009" classname="02PublicPagesAndPublicJsonFaq"/>
+    <testcase name="Content-Type is HTML" time="0.009" classname="02PublicPagesAndPublicJsonFaq"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Contacts" id="4bcdc462-b71b-48b2-a273-ab6bf5a0972a" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="Contacts: HTTP 200" time="0.007" classname="02PublicPagesAndPublicJsonContacts"/>
+    <testcase name="Content-Type is HTML" time="0.007" classname="02PublicPagesAndPublicJsonContacts"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Vacancies" id="1b3983fe-27b6-472e-9efa-7fd21a16ec58" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="Vacancies: HTTP 200" time="0.008" classname="02PublicPagesAndPublicJsonVacancies"/>
+    <testcase name="Content-Type is HTML" time="0.008" classname="02PublicPagesAndPublicJsonVacancies"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Privacy" id="239c9984-b894-4abf-8715-c3fc02844650" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Privacy: HTTP 200" time="0.006" classname="02PublicPagesAndPublicJsonPrivacy"/>
+    <testcase name="Content-Type is HTML" time="0.006" classname="02PublicPagesAndPublicJsonPrivacy"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Promo codes" id="a8a122e1-9712-4f47-bbb0-c7bf8b57766c" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="Promo codes: HTTP 200" time="0.010" classname="02PublicPagesAndPublicJsonPromoCodes"/>
+    <testcase name="Content-Type is HTML" time="0.010" classname="02PublicPagesAndPublicJsonPromoCodes"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Glossary redirects to FAQ" id="59a0f8e4-8d4e-454f-9b94-39156edecda9" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Glossary redirects" time="0.003" classname="02PublicPagesAndPublicJsonGlossaryRedirectsToFaq"/>
+    <testcase name="Redirect target is FAQ" time="0.003" classname="02PublicPagesAndPublicJsonGlossaryRedirectsToFaq"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / Set timezone returns JSON" id="b2544b48-c703-4708-8e69-af5382d7d694" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="HTTP 200" time="0.016" classname="02PublicPagesAndPublicJsonSetTimezoneReturnsJson"/>
+    <testcase name="JSON timezone response structure" time="0.016" classname="02PublicPagesAndPublicJsonSetTimezoneReturnsJson"/>
+  </testsuite>
+  <testsuite name="02 — Public pages and public JSON / External API page (network-dependent)" id="a48318a6-4715-4c0c-aaac-90eb451b5b2e" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.517">
+    <testcase name="External API fallback page: HTTP 200" time="0.517" classname="02PublicPagesAndPublicJsonExternalApiPageNetworkDependent"/>
+    <testcase name="Content-Type is HTML" time="0.517" classname="02PublicPagesAndPublicJsonExternalApiPageNetworkDependent"/>
+  </testsuite>
+  <testsuite name="03 — Negative form validation / Get signup form and CSRF" id="14563836-8491-4d13-994f-d533fb44e28d" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 200 and HTML form returned" time="0.012" classname="03NegativeFormValidationGetSignupFormAndCsrf"/>
+    <testcase name="CSRF token extracted from form" time="0.012" classname="03NegativeFormValidationGetSignupFormAndCsrf"/>
+  </testsuite>
+  <testsuite name="03 — Negative form validation / Submit invalid empty signup form" id="036c5dae-9232-4ec2-ae97-6f21dd32de92" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="Invalid signup is rendered again, not accepted" time="0.013" classname="03NegativeFormValidationSubmitInvalidEmptySignupForm"/>
+    <testcase name="Signup form remains visible with validation errors" time="0.013" classname="03NegativeFormValidationSubmitInvalidEmptySignupForm"/>
+  </testsuite>
+  <testsuite name="04 — Authentication and session setup / Get login form before invalid login" id="c2f0bdac-eb99-4cab-b29d-2e9c307cbabd" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="HTTP 200 and HTML form returned" time="0.009" classname="04AuthenticationAndSessionSetupGetLoginFormBeforeInvalidLogin"/>
+    <testcase name="CSRF token extracted from form" time="0.009" classname="04AuthenticationAndSessionSetupGetLoginFormBeforeInvalidLogin"/>
+  </testsuite>
+  <testsuite name="04 — Authentication and session setup / Invalid credentials are rejected" id="8eb42958-e422-4900-a9aa-78349ec1b93f" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.788">
+    <testcase name="Invalid login does not authenticate" time="0.788" classname="04AuthenticationAndSessionSetupInvalidCredentialsAreRejected"/>
+    <testcase name="Login form is returned after failed credentials" time="0.788" classname="04AuthenticationAndSessionSetupInvalidCredentialsAreRejected"/>
+  </testsuite>
+  <testsuite name="04 — Authentication and session setup / Refresh login CSRF token" id="b6387a0f-d32b-414a-86c2-db956b43a2e8" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="HTTP 200 and HTML form returned" time="0.010" classname="04AuthenticationAndSessionSetupRefreshLoginCsrfToken"/>
+    <testcase name="CSRF token extracted from form" time="0.010" classname="04AuthenticationAndSessionSetupRefreshLoginCsrfToken"/>
+  </testsuite>
+  <testsuite name="04 — Authentication and session setup / Login with environment credentials (Django session)" id="a0f5294d-425b-4a54-b76d-80ed2b7b0b70" timestamp="2026-11-30T14:19:36.081Z" tests="1" failures="0" errors="0" time="0.786">
+    <testcase name="Login succeeds with redirect to dashboard" time="0.786" classname="04AuthenticationAndSessionSetupLoginWithEnvironmentCredentialsDjangoSession"/>
+  </testsuite>
+  <testsuite name="05 — Authenticated client scenarios / Dashboard with client session" id="34267121-ee31-471d-bfff-a528ed49cca5" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.176">
+    <testcase name="Dashboard access: HTTP 200" time="0.176" classname="05AuthenticatedClientScenariosDashboardWithClientSession"/>
+    <testcase name="Content-Type is HTML" time="0.176" classname="05AuthenticatedClientScenariosDashboardWithClientSession"/>
+  </testsuite>
+  <testsuite name="05 — Authenticated client scenarios / Orders list with client session" id="639ab406-3a5e-482f-978b-e9b9c947ad2b" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="Own orders page: HTTP 200" time="0.017" classname="05AuthenticatedClientScenariosOrdersListWithClientSession"/>
+    <testcase name="Content-Type is HTML" time="0.017" classname="05AuthenticatedClientScenariosOrdersListWithClientSession"/>
+  </testsuite>
+  <testsuite name="05 — Authenticated client scenarios / Order creation form with client session" id="dca5beda-e770-4c25-a192-36c1f2bfe14c" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 200 and HTML form returned" time="0.017" classname="05AuthenticatedClientScenariosOrderCreationFormWithClientSession"/>
+    <testcase name="Fresh CSRF token extracted after authentication" time="0.017" classname="05AuthenticatedClientScenariosOrderCreationFormWithClientSession"/>
+  </testsuite>
+  <testsuite name="05 — Authenticated client scenarios / Create review form with client session" id="e85ebf65-f8f1-47a4-83a5-0d39f4c333a7" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.010">
+    <testcase name="HTTP 200 and HTML form returned" time="0.010" classname="05AuthenticatedClientScenariosCreateReviewFormWithClientSession"/>
+    <testcase name="Fresh CSRF token extracted after authentication" time="0.010" classname="05AuthenticatedClientScenariosCreateReviewFormWithClientSession"/>
+  </testsuite>
+  <testsuite name="05 — Authenticated client scenarios / Submit invalid empty order form" id="1cb4fcae-c5a2-44a2-9579-5cc47a591a74" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.023">
+    <testcase name="Invalid order form is not created and returns validation page" time="0.023" classname="05AuthenticatedClientScenariosSubmitInvalidEmptyOrderForm"/>
+    <testcase name="Order form is rendered again" time="0.023" classname="05AuthenticatedClientScenariosSubmitInvalidEmptyOrderForm"/>
+  </testsuite>
+  <testsuite name="05 — Authenticated client scenarios / Submit invalid empty review form" id="d512b2d8-b53e-4d33-b1f8-cf8f182ac0e3" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="Invalid review form is rejected with validation page" time="0.019" classname="05AuthenticatedClientScenariosSubmitInvalidEmptyReviewForm"/>
+    <testcase name="Review form is rendered again" time="0.019" classname="05AuthenticatedClientScenariosSubmitInvalidEmptyReviewForm"/>
+  </testsuite>
+  <testsuite name="05 — Authenticated client scenarios / Private orders JSON with client session" id="f9cc39a6-e5f9-42e2-b63d-f3a431f9e9c4" timestamp="2026-11-30T14:19:36.081Z" tests="3" failures="0" errors="0" time="0.014">
+    <testcase name="HTTP 200 and JSON content type" time="0.014" classname="05AuthenticatedClientScenariosPrivateOrdersJsonWithClientSession"/>
+    <testcase name="Response contains orders array" time="0.014" classname="05AuthenticatedClientScenariosPrivateOrdersJsonWithClientSession"/>
+    <testcase name="Every returned order has expected fields and types" time="0.014" classname="05AuthenticatedClientScenariosPrivateOrdersJsonWithClientSession"/>
+  </testsuite>
+  <testsuite name="05 — Authenticated client scenarios / Master schedule is forbidden for client role" id="0a12968f-b97e-423b-af7b-f52d265e9853" timestamp="2026-11-30T14:19:36.081Z" tests="1" failures="0" errors="0" time="0.013">
+    <testcase name="Client cannot access master schedule" time="0.013" classname="05AuthenticatedClientScenariosMasterScheduleIsForbiddenForClientRole"/>
+  </testsuite>
+  <testsuite name="06 — IDOR and role-based authorization checks / Get login form to switch to client2" id="4a230689-8242-4326-9904-d821125ac3a8" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="HTTP 200 and HTML login form" time="0.014" classname="06IdorAndRoleBasedAuthorizationChecksGetLoginFormToSwitchToClient2"/>
+    <testcase name="CSRF token extracted" time="0.014" classname="06IdorAndRoleBasedAuthorizationChecksGetLoginFormToSwitchToClient2"/>
+  </testsuite>
+  <testsuite name="06 — IDOR and role-based authorization checks / Login as client2" id="1426dd2a-1b31-4418-b7ef-3d2d083f9350" timestamp="2026-11-30T14:19:36.081Z" tests="1" failures="0" errors="0" time="0.808">
+    <testcase name="Client2 login redirects to dashboard" time="0.808" classname="06IdorAndRoleBasedAuthorizationChecksLoginAsClient2"/>
+  </testsuite>
+  <testsuite name="06 — IDOR and role-based authorization checks / Get client2 own orders to obtain foreign order id" id="2f0c8e2b-bd5b-4df4-b146-54fd56a53958" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="Client2 API returns JSON 200" time="0.014" classname="06IdorAndRoleBasedAuthorizationChecksGetClient2OwnOrdersToObtainForeignOrderId"/>
+    <testcase name="Client2 has at least one demo order for IDOR test" time="0.014" classname="06IdorAndRoleBasedAuthorizationChecksGetClient2OwnOrdersToObtainForeignOrderId"/>
+  </testsuite>
+  <testsuite name="06 — IDOR and role-based authorization checks / Get login form to switch back to client1" id="5ebb7e80-eef6-4ff2-9237-50774f775699" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="HTTP 200 and HTML login form" time="0.015" classname="06IdorAndRoleBasedAuthorizationChecksGetLoginFormToSwitchBackToClient1"/>
+    <testcase name="CSRF token extracted" time="0.015" classname="06IdorAndRoleBasedAuthorizationChecksGetLoginFormToSwitchBackToClient1"/>
+  </testsuite>
+  <testsuite name="06 — IDOR and role-based authorization checks / Login back as client1" id="fa990211-2d14-436a-a308-f7fc510800ae" timestamp="2026-11-30T14:19:36.081Z" tests="1" failures="0" errors="0" time="0.840">
+    <testcase name="Client1 login restored" time="0.840" classname="06IdorAndRoleBasedAuthorizationChecksLoginBackAsClient1"/>
+  </testsuite>
+  <testsuite name="06 — IDOR and role-based authorization checks / IDOR: client1 cannot open client2 order delete URL" id="0778e829-8212-42d5-87cd-63b16a203c2e" timestamp="2026-11-30T14:19:36.081Z" tests="1" failures="0" errors="0" time="0.015">
+    <testcase name="Foreign order is forbidden (IDOR protection)" time="0.015" classname="06IdorAndRoleBasedAuthorizationChecksIdorClient1CannotOpenClient2OrderDeleteUrl"/>
+  </testsuite>
+  <testsuite name="06 — IDOR and role-based authorization checks / Get own order form for CSRF before status attempt" id="12fbc837-d03f-40da-b8d2-0815d62bc674" timestamp="2026-11-30T14:19:36.081Z" tests="2" failures="0" errors="0" time="0.024">
+    <testcase name="HTTP 200 and order form returned" time="0.024" classname="06IdorAndRoleBasedAuthorizationChecksGetOwnOrderFormForCsrfBeforeStatusAttempt"/>
+    <testcase name="Fresh CSRF token extracted" time="0.024" classname="06IdorAndRoleBasedAuthorizationChecksGetOwnOrderFormForCsrfBeforeStatusAttempt"/>
+  </testsuite>
+  <testsuite name="06 — IDOR and role-based authorization checks / Client cannot change order status" id="66e59736-5917-4a3f-949a-8446f5588fd1" timestamp="2026-11-30T14:19:36.081Z" tests="1" failures="0" errors="0" time="0.015">
+    <testcase name="Client role cannot change order status" time="0.015" classname="06IdorAndRoleBasedAuthorizationChecksClientCannotChangeOrderStatus"/>
+  </testsuite>
+</testsuites>

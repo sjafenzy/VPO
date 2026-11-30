@@ -1,0 +1,9 @@
+# Runtime dependencies plus tools used in L2-L5.
+-r requirements.txt
+
+coverage>=7.0
+ruff>=0.9
+locust>=2.31
+pytest>=8.0
+pytest-playwright>=0.5
+playwright>=1.45

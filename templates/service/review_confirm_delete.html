@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Удаление отзыва</h1>
+<p>Удалить отзыв от {{ review.author.username }} ({{ review.rating }}/5)?</p>
+<form method="post">{% csrf_token %}<button type="submit">Удалить</button></form>
+<a href="{% url 'service:reviews' %}">Отмена</a>
+{% endblock %}

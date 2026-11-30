@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Заказы</h1>
+<p>Таймзона пользователя: {{ timezone_name }}</p>
+{% if messages %}
+<ul>
+    {% for message in messages %}
+        <li>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% if user.client_profile %}
+    <a href="{% url 'service:order_create' %}">Создать заказ</a>
+{% endif %}
+<form method="get">
+    <input name="q" placeholder="Поиск" value="{{ query }}">
+    <select name="sort">
+        <option value="-created_at" {% if sort == "-created_at" %}selected{% endif %}>Сначала новые</option>
+        <option value="created_at" {% if sort == "created_at" %}selected{% endif %}>Сначала старые</option>
+        <option value="planned_date" {% if sort == "planned_date" %}selected{% endif %}>Плановая дата (asc)</option>
+        <option value="-planned_date" {% if sort == "-planned_date" %}selected{% endif %}>Плановая дата (desc)</option>
+    </select>
+    <button type="submit">Применить</button>
+</form>
+<hr>
+<h3>Фронт-поиск и сортировка (без запроса к серверу)</h3>
+<input id="ordersClientSearch" placeholder="Быстрый поиск по списку...">
+<select id="ordersClientSort">
+    <option value="id_desc">ID по убыванию</option>
+    <option value="id_asc">ID по возрастанию</option>
+    <option value="date_asc">Плановая дата (asc)</option>
+    <option value="date_desc">Плановая дата (desc)</option>
+</select>
+<ul class="orders-list">
+    {% for row in orders %}
+        <li class="order-item" data-id="{{ row.order.id }}" data-date="{{ row.order.planned_date|date:'Y-m-d' }}">
+            #{{ row.order.id }} {{ row.order.car }} | {{ row.order.status }} | {{ row.order.planned_date }} |
+            Сумма: {{ row.order.subtotal_price }} BYN
+            {% if row.order.promo_code %}
+                | Промокод: {{ row.order.promo_code.code }} (-{{ row.order.promo_code.discount_percent }}%)
+                | Итог: {{ row.order.total_price }} BYN
+            {% endif %}
+            {% if user.is_superuser or user.client_profile and user.client_profile.id == row.order.client_id %}
+                <a href="{% url 'service:order_delete' row.order.id %}">Удалить</a>
+            {% endif %}
+            {% if can_change_status and row.status_choices %}
+                <form method="post" action="{% url 'service:order_change_status' row.order.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <select name="status">
+                        {% for value, label in row.status_choices %}
+                            <option value="{{ value }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Изменить статус</button>
+                </form>
+            {% elif can_change_status %}
+                <span>Конечный статус</span>
+            {% endif %}
+            <div>
+                Добавлено (user): {{ row.created_user }} | (UTC): {{ row.created_utc }}
+            </div>
+            <div>
+                Изменено (user): {{ row.updated_user }} | (UTC): {{ row.updated_utc }}
+            </div>
+        </li>
+    {% empty %}
+        <li>Нет заказов</li>
+    {% endfor %}
+</ul>
+<script>
+(() => {
+  const searchInput = document.getElementById('ordersClientSearch');
+  const sortSelect = document.getElementById('ordersClientSort');
+  const list = document.querySelector('ul.orders-list');
+  if (!searchInput || !sortSelect || !list) return;
+  const getItems = () => Array.from(list.querySelectorAll('.order-item'));
+  const apply = () => {
+    const q = searchInput.value.trim().toLowerCase();
+    let items = getItems();
+    items.forEach((item) => {
+      item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+    items = getItems().filter((item) => item.style.display !== 'none');
+    items.sort((a, b) => {
+      const mode = sortSelect.value;
+      if (mode === 'id_asc') return Number(a.dataset.id) - Number(b.dataset.id);
+      if (mode === 'id_desc') return Number(b.dataset.id) - Number(a.dataset.id);
+      if (mode === 'date_asc') return a.dataset.date.localeCompare(b.dataset.date);
+      return b.dataset.date.localeCompare(a.dataset.date);
+    });
+    items.forEach((item) => list.appendChild(item));
+  };
+  searchInput.addEventListener('input', apply);
+  sortSelect.addEventListener('change', apply);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>FAQ (вопросы и ответы)</h1>
+<p>Здесь собраны частые вопросы и ответы по работе автосервиса.</p>
+<ul>
+    {% for item in items %}
+        <li>
+            <b>{{ item.term }}</b><br>
+            {{ item.answer }}<br>
+            <small>Добавлено: {{ item.created_at|date:"d/m/Y" }}</small>
+        </li>
+    {% empty %}
+        <li>Пока нет вопросов и ответов.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
+

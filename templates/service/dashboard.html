@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Личный кабинет</h1>
+<p>Таймзона пользователя: {{ timezone_name }}</p>
+<p>Текущая дата пользователя (DD/MM/YYYY): {{ today_user }}</p>
+<p>Текущая дата UTC (DD/MM/YYYY): {{ today_utc }}</p>
+<p>Дата пользователя: {{ now_user }}</p>
+<p>Дата UTC: {{ now_utc }}</p>
+<pre>{{ calendar_text }}</pre>
+
+{% if user.client_profile %}
+<h3>Клиент</h3>
+<p>Ваши покупки = ваши заказы на ремонт. Перейдите в <a href="{% url 'service:orders' %}">Мои заказы</a>.</p>
+<p>Промокоды: <a href="{% url 'service:promocodes' %}">смотреть</a>.</p>
+{% endif %}
+
+{% if user.master_profile %}
+<h3>Мастер</h3>
+<p>Ваше расписание = заказы, назначенные вам. Перейдите в <a href="{% url 'service:orders' %}">Мои заказы</a>.</p>
+<h4>Клиенты, записанные к вам</h4>
+<ul>
+    {% for client in master_clients %}
+        <li>{{ client.user.get_full_name|default:client.user.username }}</li>
+    {% empty %}
+        <li>Пока нет записей.</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<h3>Статистика по моим заказам</h3>
+<ul>
+    <li>Количество заказов: {{ stats.orders_count }}</li>
+    <li>Выручка: {{ stats.revenue_total }}</li>
+    <li>Среднее: {{ stats.mean }}</li>
+    <li>Медиана: {{ stats.median }}</li>
+    <li>Мода: {{ stats.mode }}</li>
+</ul>
+{% if user.master_profile or user.is_superuser %}
+    <h3>Статистика по сайту</h3>
+    <ul>
+        <li>Общая сумма продаж: {{ stats.all_revenue_total }}</li>
+        <li>Среднее по суммам продаж: {{ stats.all_sales_mean }}</li>
+        <li>Медиана по суммам продаж: {{ stats.all_sales_median }}</li>
+        <li>Мода по суммам продаж: {{ stats.all_sales_mode }}</li>
+        <li>Средний возраст клиентов: {{ stats.client_age_mean }}</li>
+        <li>Медианный возраст клиентов: {{ stats.client_age_median }}</li>
+        <li>Самый популярный тип услуг: {{ stats.most_popular_category }}</li>
+        <li>Самый прибыльный тип услуг: {{ stats.most_profitable_category }}</li>
+    </ul>
+    <h3>Диаграмма заказов по статусам (Python SVG)</h3>
+    {{ status_chart_svg|safe }}
+{% endif %}
+{% if user.is_superuser %}
+    <h3>Клиенты (алфавит)</h3>
+    <ul>
+        {% for client in clients_alpha %}
+            <li>{{ client.user.get_full_name|default:client.user.username }}</li>
+        {% empty %}
+            <li>Нет клиентов</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

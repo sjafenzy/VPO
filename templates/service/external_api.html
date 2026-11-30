@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Сторонние API</h1>
+<p>Обновлено: {{ fetched_at }}</p>
+<h3>Dogs API — случайная картинка собаки</h3>
+{% if dog.message %}
+    <img src="{{ dog.message }}" alt="Random dog" style="max-width:360px;">
+{% else %}
+    <p>Нет данных</p>
+{% endif %}
+<pre>{{ dog }}</pre>
+<h3>Cat Facts API — случайный факт о кошках</h3>
+<p><b>Факт:</b> {{ catfact.fact|default:"Нет данных" }}</p>
+<pre>{{ catfact }}</pre>
+{% endblock %}

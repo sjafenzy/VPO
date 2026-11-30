@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{% if mode == "update" %}Редактирование заказа{% else %}Создание заказа{% endif %}</h1>
+<p>После применения промокода итоговая сумма заказа будет пересчитана автоматически.</p>
+{% if form.non_field_errors %}
+<ul style="color:darkred;">{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+{% endif %}
+{% for field in form %}
+    {% if field.errors %}<div style="color:darkred;"><b>{{ field.label }}:</b> {{ field.errors }}</div>{% endif %}
+{% endfor %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" id="userTimezone" name="user_timezone" value="">
+    <button type="submit">Сохранить</button>
+</form>
+<script>
+  (function () {
+    const timezoneInput = document.getElementById('userTimezone');
+    if (timezoneInput) {
+      timezoneInput.value = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    }
+  })();
+</script>
+{% endblock %}
